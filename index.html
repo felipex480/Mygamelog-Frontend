@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My GameLog</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header class="cabecalho">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <a href="#" class="d-flex align-items-center text-decoration-none" data-aba="inicio" aria-label="My GameLog, ir para o início">
+            <img src="logo.png" alt="My GameLog" class="logo-header">
+          </a>
+          <nav class="nav-principal" aria-label="Navegação principal">
+            <button type="button" class="nav-gl" data-aba="inicio">Início</button>
+            <button type="button" class="nav-gl" data-aba="colecao">Minha Coleção</button>
+            <div class="dropdown">
+              <button type="button" class="nav-gl dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Buscar jogos</button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><h6 class="dropdown-header">Lojas e avaliações</h6></li>
+                <li><a class="dropdown-item" href="https://www.metacritic.com/game/" target="_blank" rel="noopener">Metacritic<small>Notas da crítica e do público</small></a></li>
+                <li><a class="dropdown-item" href="https://store.steampowered.com/" target="_blank" rel="noopener">Steam<small>Loja de jogos para PC</small></a></li>
+                <li><a class="dropdown-item" href="https://store.epicgames.com/pt-BR/" target="_blank" rel="noopener">Epic Games<small>Epic Games Store</small></a></li>
+                <li><a class="dropdown-item" href="https://www.gog.com/" target="_blank" rel="noopener">GOG<small>Jogos sem DRM</small></a></li>
+              </ul>
+            </div>
+            <div class="dropdown">
+              <button type="button" class="nav-gl dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Notícias</button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><h6 class="dropdown-header">Portais e canais</h6></li>
+                <li><a class="dropdown-item" href="https://www.youtube.com/results?search_query=Flow+Games" target="_blank" rel="noopener">Flow Games<small>Canal no YouTube</small></a></li>
+                <li><a class="dropdown-item" href="https://br.ign.com/" target="_blank" rel="noopener">IGN Brasil<small>Notícias, análises e guias</small></a></li>
+                <li><a class="dropdown-item" href="https://adrenaline.com.br/" target="_blank" rel="noopener">Adrenaline<small>Games, hardware e tecnologia</small></a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+
+          <section id="abaInicio">
+            <div class="hero">
+              <h1>Seu diário de jogatina</h1>
+              <p>O My GameLog é o lugar para registrar os jogos que você tem, está jogando ou quer jogar. Organize o seu backlog, acompanhe o progresso e guarde as suas impressões em um só lugar.</p>
+              <div class="hero-botoes">
+                <button type="button" class="btn btn-primary btn-lg" data-ir="adicionar">Adicionar jogo</button>
+                <button type="button" class="btn btn-secondary btn-lg" data-ir="colecao">Ver minha coleção</button>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6"><div class="recurso"><h5>Registre</h5><p>Cadastre título, desenvolvedora, ano, gênero, plataformas, modos de jogo, mídia e capa, por URL ou por arquivo do computador.</p></div></div>
+              <div class="col-md-6"><div class="recurso"><h5>Acompanhe</h5><p>Marque cada jogo como não iniciado, jogando, pausado ou completo, e mude o status com um clique direto no card.</p></div></div>
+              <div class="col-md-6"><div class="recurso"><h5>Encontre</h5><p>Busque por título, filtre por status, ordene por nota ou horas jogadas e veja o resumo da sua coleção.</p></div></div>
+              <div class="col-md-6"><div class="recurso"><h5>Anote</h5><p>Dê uma nota de 1 a 10, registre as horas jogadas e escreva onde parou e o que achou de cada jogo.</p></div></div>
+            </div>
+
+            <div class="por-tras">
+              <h5>Por trás do site</h5>
+              <p>Os jogos ficam salvos em um banco de dados MongoDB, acessado por uma API REST que o site consome. A API oferece as operações de criar, listar, editar e excluir, e está documentada no Swagger.</p>
+              <ul class="tec-lista">
+                <li>API REST</li>
+                <li>Node.js e Express</li>
+                <li>MongoDB</li>
+                <li>Swagger</li>
+              </ul>
+              <a class="btn btn-secondary btn-sm mt-3" href="https://mygamelog-flm7.onrender.com/api-docs" target="_blank" rel="noopener">Ver documentação da API</a>
+            </div>
+          </section>
+
+          <div id="abaColecao" style="display:none">
+            <div class="colecao-topo">
+              <h3>Minha Coleção de Jogos</h3>
+              <button type="button" class="btn btn-primary" id="btnAdicionarJogo">+ Adicionar Jogo</button>
+            </div>
+            <div id="resumoColecao" class="resumo-colecao"></div>
+            <div class="barra-filtros">
+              <input type="search" id="buscaJogo" class="form-control" placeholder="Buscar por título ou desenvolvedora">
+              <select id="ordemJogo" class="form-select">
+                <option value="recentes">Mais recentes</option>
+                <option value="nota">Maior nota</option>
+                <option value="horas">Mais horas jogadas</option>
+                <option value="titulo">Título (A–Z)</option>
+              </select>
+            </div>
+            <div id="filtroStatus" class="filtro-status">
+              <button type="button" class="chip ativo" data-status="todos">Todos</button>
+              <button type="button" class="chip" data-status="jogando">Jogando</button>
+              <button type="button" class="chip" data-status="naoIniciado">Não iniciados</button>
+              <button type="button" class="chip" data-status="parado">Pausados</button>
+              <button type="button" class="chip" data-status="completo">Completos</button>
+            </div>
+            <div class="row" id="listaJogos">
+              <p class="text-center text-muted" id="mensagemVazia">
+                Nenhum jogo registrado ainda. Clique em “Adicionar Jogo” para começar.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalJogo" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="tituloModal">Adicionar jogo</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <form id="formJogo">
+              <input type="hidden" id="idJogoEdicao" value="">
+              <fieldset class="border-0 p-0">
+
+                  <div class="row mb-3">
+                    <label for="tituloJogo" class="col-sm-3 col-form-label">Título</label>
+                    <div class="col-sm-7">
+                      <input type="text" class="form-control" id="tituloJogo" required />
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="anoLancamento" class="col-sm-3 col-form-label">Ano de Lançamento</label>
+                    <div class="col-sm-4">
+                      <input type="number" class="form-control" id="anoLancamento" min="1958" max="2099" />
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="generoJogo" class="col-sm-3 col-form-label">Gênero</label>
+                    <div class="col-sm-7">
+                      <select class="form-select" id="generoJogo" name="generoJogo" required>
+                        <option selected disabled value="">Selecione o Gênero</option>
+                        <option value="acao">Ação</option>
+                        <option value="rpg">RPG</option>
+                        <option value="estrategia">Estratégia</option>
+                        <option value="fps">FPS/Shooter</option>
+                        <option value="aventura">Aventura</option>
+                        <option value="esporte">Esporte</option>
+                        <option value="simulacao">Simulação</option>
+                        <option value="terror">Terror</option>
+                        <option value="outro">Outro</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="desenvolvedora" class="col-sm-3 col-form-label">Desenvolvedora</label>
+                    <div class="col-sm-7">
+                      <input type="text" class="form-control" id="desenvolvedora" />
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label class="col-sm-3 col-form-label">Plataforma(s)</label>
+                    <div class="col-sm-9 pt-2">
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="plataformaJogo" id="platPC" value="PC" />
+                        <label class="form-check-label" for="platPC">PC</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="plataformaJogo" id="platPS" value="PlayStation" />
+                        <label class="form-check-label" for="platPS">PlayStation</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="plataformaJogo" id="platXbox" value="Xbox" />
+                        <label class="form-check-label" for="platXbox">Xbox</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="plataformaJogo" id="platSwitch" value="Switch" />
+                        <label class="form-check-label" for="platSwitch">Switch</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="plataformaJogo" id="platOutra" value="Outra" />
+                        <label class="form-check-label" for="platOutra">Outra</label>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label class="col-sm-3 col-form-label">Modo de Jogo</label>
+                    <div class="col-sm-9 pt-2">
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="modoJogo" id="modoSingle" value="Singleplayer" />
+                        <label class="form-check-label" for="modoSingle">Singleplayer</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="modoJogo" id="modoMulti" value="Multiplayer Online" />
+                        <label class="form-check-label" for="modoMulti">Multiplayer Online</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="modoJogo" id="modoCoop" value="Co-op Local" />
+                        <label class="form-check-label" for="modoCoop">Co-op Local</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="modoJogo" id="modoMMO" value="MMO" />
+                        <label class="form-check-label" for="modoMMO">MMO/Serviço</label>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label class="col-sm-3 col-form-label">Mídia</label>
+                    <div class="col-sm-9 pt-2">
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="midia" id="midiaFisica" value="Física" required />
+                        <label class="form-check-label" for="midiaFisica">Física (Disco/Cartucho)</label>
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="midia" id="midiaDigital" value="Digital" />
+                        <label class="form-check-label" for="midiaDigital">Digital</label>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="statusConclusao" class="col-sm-3 col-form-label">Status</label>
+                    <div class="col-sm-7">
+                      <select class="form-select" id="statusConclusao" name="statusConclusao">
+                        <option selected value="naoIniciado">Não Iniciado</option>
+                        <option value="jogando">Jogando Atualmente</option>
+                        <option value="parado">Pausado/Abandonado</option>
+                        <option value="completo">Completo/Platinado</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="urlCapaJogo" class="col-sm-3 col-form-label">Capa</label>
+                    <div class="col-sm-7">
+                      <input
+                        type="url"
+                        class="form-control"
+                        id="urlCapaJogo"
+                        placeholder="Cole uma URL: https://exemplo.com/imagem.jpg"
+                      >
+                      <input type="file" class="form-control mt-2" id="arquivoCapaJogo" accept="image/*">
+                      <div class="form-text">Ou escolha uma imagem do computador (ela é reduzida antes de salvar).</div>
+                      <img id="previewCapa" class="preview-capa" alt="Pré-visualização da capa" style="display:none;">
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="tempoJogo" class="col-sm-3 col-form-label">Tempo de Jogo</label>
+                    <div class="col-sm-4">
+                      <input type="number" class="form-control" id="tempoJogo" min="0" placeholder="Horas" />
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="notaJogo" class="col-sm-3 col-form-label">Nota</label>
+                    <div class="col-sm-4">
+                      <select class="form-select" id="notaJogo">
+                        <option value="" selected>Sem Nota</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <label for="anotacoesJogo" class="col-sm-3 col-form-label">Anotações</label>
+                    <div class="col-sm-7">
+                      <textarea class="form-control" id="anotacoesJogo" rows="3" maxlength="500" placeholder="Onde parou, o que achou, próximos objetivos"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-4" id="btnSalvarJogo">
+                      Salvar Jogo
+                    </button>
+                  </div>
+
+                </fieldset>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="rodape-grade">
+          <div>
+            <h6>My GameLog</h6>
+            <p>Diário de jogatina e backlog de jogos, com API própria e banco de dados MongoDB.</p>
+            <div class="rodape-links">
+              <a href="https://mygamelog-flm7.onrender.com/api-docs" target="_blank" rel="noopener">Documentação da API</a>
+              <a href="https://github.com/felipex480/Mygamelog" target="_blank" rel="noopener">Código da API</a>
+            </div>
+          </div>
+          <div>
+            <h6>Desenvolvido por</h6>
+            <ul>
+              <li>Felipe Rolemberg Clementino dos Santos</li>
+              <li>Marvin Dias Campos Carvalho</li>
+              <li>Richard Fonseca Dias dos Santos</li>
+            </ul>
+          </div>
+          <div>
+            <h6>Disciplinas</h6>
+            <ul>
+              <li>Desenvolvimento de API’s</li>
+              <li>Banco de Dados NoSQL</li>
+              <li>Docente: Pedro dos Santos Borges</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rodape-fim">© 2026 My GameLog. Projeto acadêmico.</div>
+      </div>
+    </footer>
+
+  </body>
+</html>
