@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnSalvarJogo = document.getElementById("btnSalvarJogo");
   const elModal = document.getElementById("modalJogo");
   const modalJogo = new bootstrap.Modal(elModal);
+  const elConfirmar = document.getElementById("modalConfirmar");
+  const modalConfirmar = new bootstrap.Modal(elConfirmar);
 
   const jogosCache = new Map();
   let capaBase64 = ""; // capa escolhida como arquivo, já reduzida e convertida em texto
@@ -208,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarPreviewCapa("");
     btnSalvarJogo.textContent = "Salvar Jogo";
     document.getElementById("tituloModal").textContent = "Adicionar jogo";
+    formJogo.querySelectorAll(".is-invalid").forEach((campo) => campo.classList.remove("is-invalid"));
   }
 
   function preencherFormulario(jogo) {
@@ -248,6 +251,12 @@ document.addEventListener("DOMContentLoaded", () => {
   async function salvarJogo(evento) {
     evento.preventDefault();
 
+    const problemas = validarFormulario();
+    if (problemas.length) {
+      mostrarNotificacao(`Confira os campos: ${problemas.join(", ")}.`, "erro");
+      return;
+    }
+
     const id = inputIdEdicao.value;
     const jogoAnterior = id ? jogosCache.get(String(id)) : null;
     const statusValue = document.getElementById("statusConclusao").value;
@@ -256,11 +265,8 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const capaUrl = document.getElementById("urlCapaJogo").value.trim();
 
-      if (capaUrl) {
-        const endereco = new URL(capaUrl);
-        if (!["http:", "https:"].includes(endereco.protocol)) {
-          throw new Error("Informe uma URL válida para a capa.");
-        }
+      if (capaUrl && !/^https?:\/\/\S+$/i.test(capaUrl)) {
+        throw new Error("Informe uma URL de capa válida, começando com http:// ou https://.");
       }
 
       const jogo = {
@@ -295,9 +301,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Confirmação em janela própria (substitui o confirm do navegador)
+  function confirmar({ titulo, mensagem, acao = "Confirmar" }) {
+    return new Promise((resolve) => {
+      const botao = document.getElementById("btnConfirmarAcao");
+      document.getElementById("tituloConfirmar").textContent = titulo;
+      document.getElementById("textoConfirmar").textContent = mensagem;
+      botao.textContent = acao;
+
+      let decidido = false;
+      const finalizar = (valor) => {
+        if (decidido) return;
+        decidido = true;
+        botao.removeEventListener("click", aoConfirmar);
+        elConfirmar.removeEventListener("hidden.bs.modal", aoFechar);
+        resolve(valor);
+      };
+      const aoConfirmar = () => { finalizar(true); modalConfirmar.hide(); };
+      const aoFechar = () => finalizar(false);
+
+      botao.addEventListener("click", aoConfirmar);
+      elConfirmar.addEventListener("hidden.bs.modal", aoFechar);
+      modalConfirmar.show();
+    });
+  }
+
+  // Validação do formulário com avisos no próprio site
+  function validarFormulario() {
+    const problemas = [];
+    const marcar = (campo, invalido, nome) => {
+      campo.classList.toggle("is-invalid", invalido);
+      if (invalido) problemas.push(nome);
+    };
+    const titulo = document.getElementById("tituloJogo");
+    const genero = document.getElementById("generoJogo");
+    const ano = document.getElementById("anoLancamento");
+    marcar(titulo, !titulo.value.trim(), "título");
+    marcar(genero, !genero.value, "gênero");
+    marcar(ano, ano.value !== "" && (Number(ano.value) < 1958 || Number(ano.value) > 2099), "ano entre 1958 e 2099");
+    const midia = document.querySelector('input[name="midia"]:checked');
+    document.querySelectorAll('input[name="midia"]').forEach((r) => r.classList.toggle("is-invalid", !midia));
+    if (!midia) problemas.push("mídia");
+    return problemas;
+  }
+
   async function removerJogo(id) {
     const jogo = jogosCache.get(String(id));
-    if (!jogo || !confirm(`Deseja remover "${jogo.titulo}"?`)) return;
+    if (!jogo) return;
+    const confirmado = await confirmar({
+      titulo: "Remover jogo?",
+      mensagem: `“${jogo.titulo}” será removido da sua coleção. Essa ação não pode ser desfeita.`,
+      acao: "Remover"
+    });
+    if (!confirmado) return;
 
     try {
       await requisicao(`${API_JOGOS}/${encodeURIComponent(id)}`, { method: "DELETE" });
@@ -423,6 +479,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("btnAdicionarJogo").addEventListener("click", abrirFormulario);
   elModal.addEventListener("hidden.bs.modal", limparFormulario);
+  formJogo.addEventListener("input", (e) => e.target.classList.remove("is-invalid"));
+  formJogo.addEventListener("change", (e) => {
+    e.target.classList.remove("is-invalid");
+    if (e.target.name === "midia") formJogo.querySelectorAll('input[name="midia"]').forEach((r) => r.classList.remove("is-invalid"));
+  });
 
   trocarAba("inicio");
   carregarJogos();

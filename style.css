@@ -790,3 +790,14 @@ input[type="file"]::file-selector-button:hover {
 
 #formJogo { padding: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
 #formJogo::before { display: none; }
+
+/* Janela de confirmação */
+#modalConfirmar .modal-dialog { max-width: 440px; }
+.confirmar-corpo { padding: 28px; text-align: center; }
+.confirmar-corpo h5 { margin-bottom: 10px; color: #fff; font-size: 1.3rem; font-weight: 750; }
+.confirmar-corpo p { margin: 0; line-height: 1.6; }
+.confirmar-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+
+/* Campos com erro */
+.form-control.is-invalid, .form-select.is-invalid { background-image: none; border-color: #e05270 !important; }
+.form-check-input.is-invalid { border-color: #e05270 !important; }

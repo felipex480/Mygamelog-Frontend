@@ -122,7 +122,7 @@
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
           </div>
           <div class="modal-body">
-            <form id="formJogo">
+            <form id="formJogo" novalidate>
               <input type="hidden" id="idJogoEdicao" value="">
               <fieldset class="border-0 p-0">
 
@@ -309,6 +309,21 @@
 
                 </fieldset>
             </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="tituloConfirmar" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body confirmar-corpo">
+            <h5 id="tituloConfirmar">Confirmar</h5>
+            <p id="textoConfirmar"></p>
+            <div class="confirmar-acoes">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="button" class="btn btn-danger" id="btnConfirmarAcao">Confirmar</button>
+            </div>
           </div>
         </div>
       </div>
